@@ -4,25 +4,25 @@
 #include<vector>
 using namespace std;
 
-______________ randomVector(unsigned int N){	
-    vector<int> v;
-    for(unsigned int i = 0; i < N; i++) v.______________(rand()%10);
-    ______________;
+vector<int> randomVector(unsigned int N){	
+    vector<int> v(N);
+    for(unsigned int i = 0; i < N; i++) v[i]=(rand()%10);
+    return v;
 }
 
-______________ showVector(______________){
+void showVector(vector<int> a){
 	cout << "[";
-	for(unsigned int i = 0; _____________________; i++){
-		cout << _________________;
-		if(_________________) cout << "]";
+	for(unsigned int i = 0; i<a.size(); i++){
+		cout << a[i];
+		if(i==a.size()) cout << "]";
 		else cout << " ";
 	}
 }
 
-_________________ dotProduct(_____________________________){
+int dotProduct(vector<int> x, vector<int> y){
 	int sum = 0;
-	for(unsigned int i = 0; _____________________; i++) sum += _________________;	
-	_________________;
+	for(unsigned int i = 0; i< x.size(); i++) sum += x[i]*y[i];	
+	return sum;
 }
 
 int main(){
